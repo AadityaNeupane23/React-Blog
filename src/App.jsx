@@ -24,10 +24,10 @@ function App() {
   }, []);
 
   return !loading ? (
-    <div className="min-h-screen flex flex-col bg-gray-400">
+    <div className="min-h-screen flex flex-col bg-slate-50">
       <Header />
-      <main className="flex-grow text-center">
-        TODO: <Outlet />
+      <main className="flex-grow text-center ">
+        <Outlet />
       </main>
       <Footer />
     </div>

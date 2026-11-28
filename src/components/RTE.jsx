@@ -5,7 +5,11 @@ import { Controller } from "react-hook-form";
 export default function RTE({ name, control, label, defaultValue = "" }) {
   return (
     <div className="w-full">
-      {label && <label className="inline-block mb-1 pl-1">{label}</label>}
+      {label && (
+        <label className="inline-block mb-2 pl-1 text-sm font-medium text-slate-700">
+          {label}
+        </label>
+      )}
 
       <Controller
         name={name || "content"}
@@ -15,7 +19,6 @@ export default function RTE({ name, control, label, defaultValue = "" }) {
             apiKey="h5tlzjc83d8pdqdx0n8lbbj5ompuhg11jvh8p4cp1npxsmth"
             initialValue={defaultValue}
             init={{
-              initialValue: defaultValue,
               height: 500,
               menubar: true,
               plugins: [
@@ -24,7 +27,6 @@ export default function RTE({ name, control, label, defaultValue = "" }) {
                 "autolink",
                 "lists",
                 "link",
-                "image",
                 "charmap",
                 "preview",
                 "anchor",
@@ -35,15 +37,20 @@ export default function RTE({ name, control, label, defaultValue = "" }) {
                 "insertdatetime",
                 "media",
                 "table",
-                "code",
                 "help",
                 "wordcount",
-                "anchor",
               ],
               toolbar:
-                "undo redo | blocks | image | bold italic forecolor | alignleft aligncenter bold italic forecolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent |removeformat | help",
-              content_style:
-                "body { font-family:Helvetica,Arial,sans-serif; font-size:14px }",
+                "undo redo | blocks | bold italic forecolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | image link table | removeformat | help",
+              content_style: `
+                body {
+                  font-family: Helvetica, Arial, sans-serif;
+                  font-size: 15px;
+                  color: #334155;
+                  background-color: #ffffff;
+                  padding: 12px;
+                }
+              `,
             }}
             onEditorChange={onChange}
           />

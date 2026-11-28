@@ -69,7 +69,9 @@ export default function PostForm({ post }) {
   React.useEffect(() => {
     const subscription = watch((value, { name }) => {
       if (name === "title") {
-        setValue("slug", slugTransform(value.title), { shouldValidate: true });
+        setValue("slug", slugTransform(value.title), {
+          shouldValidate: true,
+        });
       }
     });
 
@@ -77,18 +79,25 @@ export default function PostForm({ post }) {
   }, [watch, slugTransform, setValue]);
 
   return (
-    <form onSubmit={handleSubmit(submit)} className="flex flex-wrap">
-      <div className="w-2/3 px-2">
+    <form
+      onSubmit={handleSubmit(submit)}
+      className="grid grid-cols-1 lg:grid-cols-3 gap-6"
+    >
+      {/* Main Editor Section */}
+      <div className="lg:col-span-2 bg-white p-5 md:p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h2 className="text-xl font-bold text-slate-900 mb-6">Post Details</h2>
+
         <Input
           label="Title :"
-          placeholder="Title"
-          className="mb-4"
+          placeholder="Enter your post title"
+          className="mb-5"
           {...register("title", { required: true })}
         />
+
         <Input
           label="Slug :"
-          placeholder="Slug"
-          className="mb-4"
+          placeholder="Post slug"
+          className="mb-5"
           {...register("slug", { required: true })}
           onInput={(e) => {
             setValue("slug", slugTransform(e.currentTarget.value), {
@@ -96,6 +105,7 @@ export default function PostForm({ post }) {
             });
           }}
         />
+
         <RTE
           label="Content :"
           name="content"
@@ -103,35 +113,45 @@ export default function PostForm({ post }) {
           defaultValue={getValues("content")}
         />
       </div>
-      <div className="w-1/3 px-2">
+
+      {/* Settings Section */}
+      <div className="bg-white p-5 md:p-6 rounded-xl border border-slate-200 shadow-sm h-fit">
+        <h2 className="text-xl font-bold text-slate-900 mb-6">Post Settings</h2>
+
         <Input
           label="Featured Image :"
           type="file"
-          className="mb-4"
+          className="mb-5"
           accept="image/png, image/jpg, image/jpeg, image/gif"
           {...register("image", { required: !post })}
         />
+
         {post && (
-          <div className="w-full mb-4">
+          <div className="w-full mb-5 p-2 bg-slate-50 border border-slate-200 rounded-lg">
+            <p className="text-sm font-medium text-slate-700 mb-2">
+              Current Featured Image
+            </p>
             <img
-              src={appwriteService.getFilePreview(post.featuredImage)}
+              src={appwriteService.getFileView(post.featuredImage)}
               alt={post.title}
-              className="rounded-lg"
+              className="w-full rounded-lg object-cover"
             />
           </div>
         )}
+
         <Select
           options={["active", "inactive"]}
           label="Status"
-          className="mb-4"
+          className="mb-6"
           {...register("status", { required: true })}
         />
+
         <Button
           type="submit"
-          bgColor={post ? "bg-green-500" : undefined}
-          className="w-full"
+          bgColor="bg-blue-600"
+          className="w-full hover:bg-blue-700"
         >
-          {post ? "Update" : "Submit"}
+          {post ? "Update Post" : "Publish Post"}
         </Button>
       </div>
     </form>

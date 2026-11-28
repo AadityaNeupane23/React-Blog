@@ -33,32 +33,49 @@ export default function Post() {
   };
 
   return post ? (
-    <div className="py-8">
+    <div className="w-full min-h-screen py-8 bg-slate-50">
       <Container>
-        <div className="w-full flex justify-center mb-4 relative border rounded-xl p-2">
+        {/* Featured Image */}
+        <div className="w-full flex justify-center mb-8 relative bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
           <img
             src={appwriteService.getFileView(post.featuredImage)}
             alt={post.title}
-            className="rounded-xl"
+            className="w-full max-h-[500px] object-cover rounded-lg"
           />
 
+          {/* Author Actions */}
           {isAuthor && (
-            <div className="absolute right-6 top-6">
+            <div className="absolute right-5 top-5 flex gap-2">
               <Link to={`/edit-post/${post.$id}`}>
-                <Button bgColor="bg-green-500" className="mr-3">
+                <Button bgColor="bg-blue-600" className="hover:bg-blue-700">
                   Edit
                 </Button>
               </Link>
-              <Button bgColor="bg-red-500" onClick={deletePost}>
+
+              <Button
+                bgColor="bg-red-600"
+                className="hover:bg-red-700"
+                onClick={deletePost}
+              >
                 Delete
               </Button>
             </div>
           )}
         </div>
+
+        {/* Post Title */}
         <div className="w-full mb-6">
-          <h1 className="text-2xl font-bold">{post.title}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900">
+            {post.title}
+          </h1>
         </div>
-        <div className="browser-css">{parse(post.content)}</div>
+
+        {/* Post Content */}
+        <div className="w-full bg-white border border-slate-200 rounded-xl p-6 md:p-8 shadow-sm">
+          <div className="browser-css text-slate-700">
+            {parse(post.content)}
+          </div>
+        </div>
       </Container>
     </div>
   ) : null;

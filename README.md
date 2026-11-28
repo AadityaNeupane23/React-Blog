@@ -1,16 +1,67 @@
-# React + Vite
+# React-Blog
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack blog application built with React and Appwrite, featuring user authentication, blog management, and image uploads.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- User registration and login
+- Create, edit, and delete blog posts
+- Upload and display featured images
+- Rich text editor for writing blog content
+- Browse published blog posts
+- Protected routes for authenticated users
+- Author-based post management
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React (Vite)
+- Redux Toolkit
+- Tailwind CSS
+- Appwrite (Authentication, TablesDB, Storage)
+- React Router
+- React Hook Form
+- TinyMCE
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/AadityaNeupane23/React-Blog.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd React-Blog
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Create a `.env` file in the root directory by copying the `.env.sample` file:
+
+5. Add your Appwrite credentials to the .env file.
+
+6. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+## Screenshots
+
+### Home Page (Guest)
+
+![Home Page - Guest](screenshots/home-guest.png)
+
+### Home Page (Logged In)
+
+![Home Page - Logged In](screenshots/home-logged-in.png)
+
+### Add New Post
+
+![Add New Post](screenshots/add-post.png)

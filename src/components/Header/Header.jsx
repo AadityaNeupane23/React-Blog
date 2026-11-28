@@ -1,8 +1,7 @@
 import React from "react";
 import { Container, Logo, LogoutBtn } from "../index";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 
 function Header() {
   const authStatus = useSelector((state) => state.auth.status);
@@ -37,27 +36,40 @@ function Header() {
   ];
 
   return (
-    <header className="py-3 shadow bg-gray-500">
+    <header className="py-3 bg-white border-b border-slate-200 shadow-sm">
       <Container>
-        <nav className="flex">
+        <nav className="flex items-center">
           <div className="mr-4">
             <Link to="/">
-              <Logo width="70px" />
+              <Link to="/" className="flex flex-col">
+                <span className="text-2xl font-bold text-blue-600">
+                  BlogSpace
+                </span>
+                <span className="text-xs text-slate-500">
+                  Share your thoughts. Explore stories.
+                </span>
+              </Link>
             </Link>
           </div>
-          <ul className="flex ml-auto">
+
+          <ul className="flex items-center ml-auto gap-2">
             {navItems.map((item) =>
               item.active ? (
                 <li key={item.name}>
                   <button
                     onClick={() => navigate(item.slug)}
-                    className="inline-bock px-6 py-2 duration-200 hover:bg-blue-100 rounded-full"
+                    className={`px-5 py-2 rounded-full text-sm font-medium transition-colors duration-200 ${
+                      item.name === "Add Post"
+                        ? "bg-blue-600 text-white hover:bg-blue-700"
+                        : "text-slate-700 hover:bg-blue-50 hover:text-blue-600"
+                    }`}
                   >
                     {item.name}
                   </button>
                 </li>
               ) : null,
             )}
+
             {authStatus && (
               <li>
                 <LogoutBtn />
